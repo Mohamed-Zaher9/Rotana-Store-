@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="متجر Rotana - أحدث تشكيلة من الشنط النسائية والأحزمة والأكسسوارات بأسعار تنافسية وجودة عالية"
+    />
+    <meta
+      name="keywords"
+      content="شنط نسائية, كوتشيات, إكسسوارات, تسوق إلكتروني, موضة"
+    />
+    <meta name="author" content="Rotana Store" />
+
+    <meta
+      property="og:title"
+      content="Rotana Store - متجر الشنط والإكسسوارات النسائية"
+    />
+    <meta
+      property="og:description"
+      content="اكتشفي أحدث تشكيلة من الشنط والأحزمة والأكسسوارات بأسعار تنافسية وجودة عالية"
+    />
+    <meta property="og:image" content="logo/Eng%20Zaher.png" />
+    <meta property="og:url" content="https://rotanastore.com" />
+    <meta property="og:type" content="website" />
+
+    <title>Rotana Store - متجر الشنط والإكسسوارات النسائية</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="Store.Css" />
+    <script src="Store.js" defer></script>
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Rotana Store" />
+
+    <meta name="theme-color" content="#ff69b4" />
+    <meta name="msapplication-navbutton-color" content="#ff69b4" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="#ff69b4" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Rotana Store</div>
+      <ul>
+        <li>
+          <a href="#home" class="active"
+            ><i class="fas fa-home"></i> الرئيسية</a
+          >
+        </li>
+        <li>
+          <a href="#products"><i class="fas fa-shopping-bag"></i> المنتجات</a>
+        </li>
+        <li class="cart-icon">
+          <a href="#" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" onclick="showPriceEditor()"
+            ><i class="fas fa-tag"></i> تعديل الأسعار</a
+          >
+        </li>
+        <li>
+          <a href="#" onclick="showAdminPanel()"
+            ><i class="fas fa-lock"></i> إدارة المنتجات</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <header id="home">
+      <div class="logo-box">
+        <img src="logo/Eng Zaher.png" alt=" Rotana Logo " loading="lazy" />
+      </div>
+      <h1>مرحباً بكم في متجرنا</h1>
+      <p>
+        اكتشفي أحدث تشكيلة من الشنط والأحزمة والأكسسوارات بأسعار تنافسية وجودة
+        عالية
+      </p>
+    </header>
+
+    <div class="carousel">
+      <div class="carousel-images" id="carouselImages"></div>
+      <div class="carousel-buttons">
+        <button onclick="prevSlide()" aria-label="الصورة السابقة">‹</button>
+        <button onclick="nextSlide()" aria-label="الصورة التالية">›</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
+    <section id="filter-buttons">
+      <div class="filter-container">
+        <button onclick="filterProducts('all')" class="active">
+          <i class="fas fa-boxes"></i> جميع المنتجات
+        </button>
+        <button onclick="filterProducts('شنط')">
+          <i class="fas fa-handbag"></i> شنط نسائية
+        </button>
+        <button onclick="filterProducts('كوتشيات')">
+          <i class="fas fa-shoe-prints"></i> كوتشيات نسائية
+        </button>
+        <button onclick="filterProducts('اكسسوارات')">
+          <i class="fas fa-gem"></i> إكسسوارات
+        </button>
+      </div>
+    </section>
+
+    <div style="text-align: center; margin: 20px; padding: 0 20px">
+      <input
+        type="text"
+        id="searchProducts"
+        placeholder="🔍 ابحث عن منتج..."
+        style="
+          width: 100%;
+          max-width: 500px;
+          padding: 15px 20px;
+          border-radius: 50px;
+          border: 2px solid #ff69b4;
+          font-size: 16px;
+          text-align: right;
+        "
+        oninput="searchProducts(this.value)"
+      />
+    </div>
+
+    <section id="products">
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+      <h2 style="text-align: center; margin-bottom: 30px; color: #ff1493">
+        📝 آراء عملائنا
+      </h2>
+      <div id="reviewsContainer"></div>
+      <div style="text-align: center; margin-top: 30px">
+        <button
+          onclick="showReviewForm()"
+          class="add-to-cart-btn"
+          style="width: auto; padding: 15px 40px"
+        >
+          <i class="fas fa-star"></i> أضف تقييمك
+        </button>
+      </div>
+    </section>
+
+    <div class="shopping-cart" id="shoppingCart">
+      <div class="cart-header">
+        <h3>🛒 سلة التسوق</h3>
+        <button
+          onclick="toggleCart()"
+          style="
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #ff1493;
+          "
+        >
+          ×
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p style="text-align: center; color: #888">السلة فارغة</p>
+      </div>
+      <div class="cart-total">المجموع: <span id="cartTotal">0</span> جنيه</div>
+      <button onclick="checkout()" class="add-to-cart-btn">
+        💳 إتمام الشراء
+      </button>
+      <button
+        onclick="clearCart()"
+        class="add-to-cart-btn"
+        style="
+          background: linear-gradient(45deg, #ff4444, #cc0000);
+          margin-top: 10px;
+        "
+      >
+        🗑️ إفراغ السلة
+      </button>
+    </div>
+
+    <div class="checkout-modal" id="checkoutModal">
+      <div class="checkout-content">
+        <div class="cart-header">
+          <h3>💰 إتمام الشراء</h3>
+          <button
+            onclick="closeCheckout()"
+            style="
+              background: none;
+              border: none;
+              font-size: 30px;
+              cursor: pointer;
+              color: #ff1493;
+            "
+          >
+            ×
+          </button>
+        </div>
+        <form id="checkoutForm">
+          <div class="form-group">
+            <label for="name">الاسم الكامل *</label>
+            <input type="text" id="name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">رقم الهاتف *</label>
+            <input type="tel" id="phone" required />
+          </div>
+          <div class="form-group">
+            <label for="address">العنوان *</label>
+            <input type="text" id="address" required />
+          </div>
+          <div class="form-group">
+            <label for="notes">ملاحظات إضافية</label>
+            <textarea
+              id="notes"
+              rows="3"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 2px solid var(--gray-color);
+                border-radius: 8px;
+                font-size: 16px;
+              "
+            ></textarea>
+          </div>
+          <div class="payment-options">
+            <div class="payment-option" onclick="selectPayment('cash')">
+              <input
+                type="radio"
+                id="cash"
+                name="payment"
+                value="cash"
+                checked
+              />
+              <label for="cash">💵 الدفع عند الاستلام</label>
+            </div>
+            <div class="payment-option" onclick="selectPayment('visa')">
+              <input type="radio" id="visa" name="payment" value="visa" />
+              <label for="visa">💳 الدفع بالبطاقة</label>
+            </div>
+            <div class="payment-option" onclick="selectPayment('vodafone')">
+              <input
+                type="radio"
+                id="vodafone"
+                name="payment"
+                value="vodafone"
+              />
+              <label for="vodafone">📱 فودافون كاش</label>
+            </div>
+          </div>
+          <button type="submit" class="add-to-cart-btn">🚚 تأكيد الطلب</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="user-modal" id="userModal">
+      <div class="user-form">
+        <div class="cart-header">
+          <h3>👤 تسجيل الدخول</h3>
+          <button
+            onclick="closeUserModal()"
+            style="
+              background: none;
+              border: none;
+              font-size: 30px;
+              cursor: pointer;
+              color: #ff1493;
+            "
+          >
+            ×
+          </button>
+        </div>
+        <form id="userForm">
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" required />
+          </div>
+          <button type="submit" class="add-to-cart-btn">🔐 دخول</button>
+          <button
+            type="button"
+            onclick="showRegister()"
+            class="add-to-cart-btn"
+            style="
+              background: linear-gradient(45deg, #ff69b4, #ff1493);
+              margin-top: 10px;
+            "
+          >
+            📝 إنشاء حساب جديد
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="fabContainer">
+      <a
+        href="https://wa.me/201220513343?text=مرحبًا، أود الاستفسار عن المنتجات"
+        target="_blank"
+        class="fabIcon whatsapp"
+        title="تواصل عبر واتساب"
+      >
+        <i class="fab fa-whatsapp"></i>
+        <span class="fabLabel">تواصل معنا</span>
+      </a>
+      <a
+        href="https://www.google.com/maps?q=30.7200562,31.2569819&z=17&hl=ar"
+        target="_blank"
+        class="fabIcon map"
+        title="الموقع على الخريطة"
+      >
+        <i class="fas fa-map-marker-alt"></i>
+        <span class="fabLabel">موقع المتجر</span>
+      </a>
+      <a
+        href="tel:01220513343"
+        class="fabIcon"
+        style="background: linear-gradient(135deg, #4285f4, #0d47a1)"
+        title="اتصل بنا"
+      >
+        <i class="fas fa-phone"></i>
+        <span class="fabLabel">اتصل بنا</span>
+      </a>
+    </div>
+
+    <div id="storyModal" onclick="closeStory()">
+      <img
+        id="storyImg"
+        src=""
+        alt="صورة المنتج مكبرة"
+        onclick="event.stopPropagation()"
+      />
+      <span onclick="closeStory()" title="إغلاق">&times;</span>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loadingText">جاري تحضير طلبك...</div>
+      <div class="loading-progress">
+        <div class="loading-progress-bar" id="loadingProgressBar"></div>
+      </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+      <div class="admin-container">
+        <div class="admin-header">
+          <h2 style="color: #ff69b4; margin: 0">
+            <i class="fas fa-crown"></i> لوحة إدارة Rotana Store
+          </h2>
+          <button
+            onclick="hideAdminPanel()"
+            style="
+              background: #ff4444;
+              color: white;
+              border: none;
+              padding: 12px 25px;
+              border-radius: 25px;
+              cursor: pointer;
+              font-size: 16px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            <i class="fas fa-times"></i> إغلاق اللوحة
+          </button>
+        </div>
+
+        <div class="admin-section">
+          <h3 style="color: #ffcc00; margin-top: 0">
+            <i class="fas fa-chart-line"></i> الإحصائيات والتحليلات
+          </h3>
+          <div class="stats-grid">
+            <div class="stat-card" style="border-top: 4px solid #ff69b4">
+              <div
+                style="font-size: 28px; font-weight: bold; color: #ff69b4"
+                id="bagsCount"
+              >
+                0
+              </div>
+              <div style="color: #ccc">شنط نسائية</div>
+            </div>
+            <div class="stat-card" style="border-top: 4px solid #25d366">
+              <div
+                style="font-size: 28px; font-weight: bold; color: #25d366"
+                id="shoesCount"
+              >
+                0
+              </div>
+              <div style="color: #ccc">كوتشيات نسائية</div>
+            </div>
+            <div class="stat-card" style="border-top: 4px solid #ffcc00">
+              <div
+                style="font-size: 28px; font-weight: bold; color: #ffcc00"
+                id="totalCount"
+              >
+                0
+              </div>
+              <div style="color: #ccc">إجمالي المنتجات</div>
+            </div>
+            <div class="stat-card" style="border-top: 4px solid #4285f4">
+              <div
+                style="font-size: 28px; font-weight: bold; color: #4285f4"
+                id="ordersCount"
+              >
+                0
+              </div>
+              <div style="color: #ccc">الطلبات</div>
+            </div>
+            <div class="stat-card" style="border-top: 4px solid #9c27b0">
+              <div
+                style="font-size: 28px; font-weight: bold; color: #9c27b0"
+                id="revenueCount"
+              >
+                0 ج.م
+              </div>
+              <div style="color: #ccc">الإيرادات</div>
+            </div>
+            <div class="stat-card" style="border-top: 4px solid #00bcd4">
+              <div
+                style="font-size: 28px; font-weight: bold; color: #00bcd4"
+                id="visitorsCount"
+              >
+                0
+              </div>
+              <div style="color: #ccc">الزوار</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h3 style="color: #25d366; margin-top: 0">
+            <i class="fas fa-plus-circle"></i> إضافة منتج جديد
+          </h3>
+
+          <input
+            type="text"
+            id="adminProductName"
+            class="admin-input"
+            placeholder="اسم المنتج (مثال: شنط موديل 40)"
+          />
+
+          <select id="adminProductCategory" class="admin-input">
+            <option value="شنط">شنط نسائية</option>
+            <option value="كوتشيات">كوتشيات نسائية</option>
+            <option value="اكسسوارات">إكسسوارات</option>
+          </select>
+
+          <input
+            type="number"
+            id="adminProductPrice"
+            class="admin-input"
+            placeholder="السعر (بالجنيه)"
+          />
+
+          <input
+            type="text"
+            id="adminProductImage"
+            class="admin-input"
+            placeholder="مسار الصورة (مثال: img2/صورتي.jpg)"
+          />
+          <small style="color: #888; display: block; margin-bottom: 15px">
+            تأكد من رفع الصورة أولاً في مجلد img أو img2
+          </small>
+
+          <textarea
+            id="adminProductDescription"
+            class="admin-input"
+            placeholder="وصف المنتج"
+            rows="3"
+          ></textarea>
+
+          <button onclick="addProductAdmin()" class="admin-btn">
+            <i class="fas fa-save"></i> حفظ وإضافة المنتج
+          </button>
+        </div>
+
+        <div class="admin-section" style="border: 2px solid #444">
+          <h3 style="color: #ff69b4; margin-top: 0">
+            <i class="fas fa-boxes"></i> المنتجات الحالية (<span
+              id="productsCount"
+              >0</span
+            >
+            منتج)
+          </h3>
+
+          <input
+            type="text"
+            id="searchProductsAdmin"
+            class="admin-input"
+            placeholder="🔍 ابحث عن منتج بالاسم أو الفئة..."
+            oninput="loadAdminProducts()"
+          />
+
+          <div
+            id="adminProductsList"
+            style="max-height: 500px; overflow-y: auto; margin-top: 20px"
+          ></div>
+        </div>
+
+        <div class="admin-section" style="border: 2px solid #25d366">
+          <h3 style="color: #25d366; margin-top: 0">
+            <i class="fas fa-shopping-cart"></i> إدارة الطلبات (<span
+              id="ordersTotal"
+              >0</span
+            >
+            طلب)
+          </h3>
+          <div
+            id="adminOrdersList"
+            style="max-height: 400px; overflow-y: auto; margin-top: 20px"
+          >
+            <p style="text-align: center; color: #888; padding: 20px">
+              لا توجد طلبات
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="priceEditorPanel" class="admin-panel" style="display: none">
+      <div class="admin-container">
+        <div class="admin-header">
+          <h2 style="color: #25d366; margin: 0">
+            <i class="fas fa-tags"></i> محرر الأسعار - Rotana Store
+          </h2>
+          <button
+            onclick="hidePriceEditor()"
+            style="
+              background: #ff4444;
+              color: white;
+              border: none;
+              padding: 12px 25px;
+              border-radius: 25px;
+              cursor: pointer;
+              font-size: 16px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            <i class="fas fa-times"></i> إغلاق
+          </button>
+        </div>
+
+        <div class="admin-section" style="border: 2px solid #25d366">
+          <h3 style="color: #25d366; margin-top: 0">
+            <i class="fas fa-bolt"></i> تحديث أسعار سريع
+          </h3>
+          <div style="display: flex; gap: 15px; margin-bottom: 20px">
+            <select id="bulkCategory" class="admin-input" style="flex: 1">
+              <option value="all">جميع الفئات</option>
+              <option value="شنط">شنط نسائية</option>
+              <option value="كوتشيات">كوتشيات نسائية</option>
+            </select>
+            <input
+              type="number"
+              id="bulkPercentage"
+              class="admin-input"
+              placeholder="النسبة المئوية %"
+              style="flex: 1"
+            />
+            <button
+              onclick="applyBulkUpdate()"
+              class="admin-btn"
+              style="background: linear-gradient(45deg, #ff69b4, #ff1493)"
+            >
+              <i class="fas fa-percentage"></i> تطبيق على الجميع
+            </button>
+          </div>
+          <small style="color: #888; display: block; margin-bottom: 15px">
+            ملاحظة: أدخل +10 للزيادة 10%، أو -10 لخصم 10%
+          </small>
+        </div>
+
+        <div style="margin-bottom: 20px">
+          <input
+            type="text"
+            id="searchPriceProducts"
+            class="admin-input"
+            placeholder="🔍 ابحث عن منتج لتعديل سعره..."
+            oninput="filterPriceProducts()"
+          />
+        </div>
+
+        <div
+          id="priceProductsList"
+          style="max-height: 600px; overflow-y: auto"
+        ></div>
+
+        <div
+          class="admin-section"
+          style="
+            background: rgba(37, 211, 102, 0.1);
+            border: 2px dashed #25d366;
+          "
+        >
+          <h3 style="color: #25d366; margin-top: 0">
+            <i class="fas fa-chart-bar"></i> ملخص التغييرات
+          </h3>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 15px;
+            "
+          >
+            <div class="stat-card">
+              <div
+                style="font-size: 24px; font-weight: bold; color: #ff69b4"
+                id="totalProductsCount"
+              >
+                0
+              </div>
+              <div style="color: #ccc">إجمالي المنتجات</div>
+            </div>
+            <div class="stat-card">
+              <div
+                style="font-size: 24px; font-weight: bold; color: #25d366"
+                id="totalPriceValue"
+              >
+                0 ج.م
+              </div>
+              <div style="color: #ccc">القيمة الإجمالية</div>
+            </div>
+            <div class="stat-card">
+              <div
+                style="font-size: 24px; font-weight: bold; color: #ffcc00"
+                id="averagePrice"
+              >
+                0 ج.م
+              </div>
+              <div style="color: #ccc">متوسط السعر</div>
+            </div>
+          </div>
+          <button
+            onclick="saveAllPriceChanges()"
+            class="admin-btn"
+            style="
+              margin-top: 20px;
+              background: linear-gradient(45deg, #25d366, #128c7e);
+            "
+          >
+            <i class="fas fa-save"></i> حفظ جميع التغييرات
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="analytics-dashboard" id="analyticsDashboard">
+      <div class="admin-container">
+        <div class="admin-header">
+          <h2 style="color: #ff69b4; margin: 0">
+            <i class="fas fa-chart-bar"></i> لوحة التحليل المتقدمة
+          </h2>
+          <button
+            onclick="hideAnalytics()"
+            style="
+              background: #ff4444;
+              color: white;
+              border: none;
+              padding: 12px 25px;
+              border-radius: 25px;
+              cursor: pointer;
+            "
+          >
+            <i class="fas fa-times"></i> إغلاق
+          </button>
+        </div>
+        <div id="advancedAnalytics"></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <h2>تواصل معنا</h2>
+        <p>📞 الهاتف: 01220513343</p>
+        <p>🕒 ساعات العمل: يومياً من 11 صباحاً حتى 12 مساءً</p>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.7690361391685!2d31.2569819!3d30.7200562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDQzJzEyLjIiTiAzMcKwMTUnMjUuMSJF!5e0!3m2!1sar!2seg!4v1620000000000!5m2!1sar!2seg"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+    </footer>
+  </body>
+</html>
+
